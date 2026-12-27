@@ -1,0 +1,82 @@
+========================================================================
+  RM65 + NexArm + Revo 2 + 双 Astra Pro 常用 PowerShell 启动命令清单
+  （已排除所有校准类脚本，仅保留日常运行、预览、遥操作与急停工具）
+  更新时间：2026-12-27
+========================================================================
+
+【一、双臂 MuJoCo 数字孪生 & 虚拟控真机安全桥接】
+------------------------------------------------------------------------
+1. 纯离线手动滑条联动（与真机低速一致，不动真机）
+   python E:\rm65\digital_twin\dual_arm_twin.py --mode interactive --max-speed 20 --max-accel 30
+
+2. 纯离线自动演示（双臂 + Revo 2 抓握 + J6 法兰旋转动画）
+   python E:\rm65\digital_twin\dual_arm_twin.py --mode demo
+
+3. 虚拟 NexArm -> 真机 RM65 安全桥接【原地锚定起步，最安全推荐】
+   （需输入 yes 确认；按空格/ESC/q/Ctrl+C 或关闭窗口立即急停）
+   python E:\rm65\digital_twin\dual_arm_twin.py --mode interactive --bridge-live --no-init-sync
+
+4. 虚拟 NexArm -> 真机 RM65 安全桥接【启动时柔和同步虚拟姿态】
+   python E:\rm65\digital_twin\dual_arm_twin.py --mode interactive --bridge-live
+
+5. 离线全链路与 4 态安全锁死自检（无窗口，不动真机）
+   python E:\rm65\digital_twin\dual_arm_twin.py --selftest
+
+6. 预览全新【双 RM65 + 双 Revo 2 + 双 Astra Pro + Unitree L2】数字孪生场景
+   （窗口内按 [ / ] 切换 4 路相机视角：总览 / 腕部 / 前视Astra / 侧视Astra）
+   python E:\rm65\digital_twin\build_dual_rm65_scene.py --view
+
+
+【二、双路 Orbbec Astra Pro 外置相机工具（隔离环境 il_env）】
+------------------------------------------------------------------------
+1. 打开双路同屏实时预览窗口（带中心十字准星；按 l 锁曝光，[ / ] 调亮度，q/ESC 退出）
+   E:\rm65\il_env\Scripts\python.exe E:\rm65\digital_twin\test_dual_astra_pro.py --preview
+
+2. 无窗口双路并发测速 3 秒（检查两路 640x480 真实 FPS 与亮度）
+   E:\rm65\il_env\Scripts\python.exe E:\rm65\digital_twin\test_dual_astra_pro.py --probe
+
+
+【三、真机 NexArm -> 真机 RM65 遥操作（根目录稳定版）】
+------------------------------------------------------------------------
+1. 阶段二 6-DOF 空间遥操作 —— 真机联动（按下 yes 时柔和同步当前 NexArm 姿态）
+   python E:\rm65\nexarm_cartesian_teleop.py --live --max-speed 20 --max-accel 30
+
+2. 阶段二 6-DOF 空间遥操作 —— 真机联动（原地锚定起步，0 初始位移）
+   python E:\rm65\nexarm_cartesian_teleop.py --live --no-init-sync --max-speed 20 --max-accel 30
+
+3. 阶段二 6-DOF 空间遥操作 —— 安全干跑（只解算不下发，不动真机）
+   python E:\rm65\nexarm_cartesian_teleop.py --dry-run
+
+4. 阶段一 关节直连遥操作 —— 真机联动
+   python E:\rm65\nexarm_to_rm65.py --live --max-speed 20 --max-accel 35
+
+5. 阶段一 查看 NexArm 与 RM65 逐轴对零差值（不动真机）
+   python E:\rm65\nexarm_to_rm65.py --status
+
+
+【四、真机急停与硬件状态诊断（随时备用）】
+------------------------------------------------------------------------
+1. 【最高优先级】独立毫秒级紧急停止 RM65
+   python E:\rm65\stop_rm65.py
+
+2. 检查 RM65 网络连通性、当前 6 轴角度与故障码
+   python E:\rm65\diag_rm65.py
+
+3. 读取真机 NexArm 串口原始角度数据（默认 COM4）
+   python E:\rm65\nexarm_read.py
+
+4. NexArm 主臂直连控制 NexArm 从臂（COM4 -> COM3）
+   python E:\rm65\nexarm_leader_follower.py
+
+
+【五、免敲命令的双击 .exe 启动器（同目录 E:\rm65\launchers\）】
+------------------------------------------------------------------------
+- E:\rm65\launchers\NexArm_RM65_数字孪生.exe
+- E:\rm65\launchers\NexArm_to_RM65_真机遥操作.exe
+
+========================================================================
+安全红线提醒：
+  现场无物理急停按钮！任何 --live / --bridge-live 真机测试时，
+  请确保机械臂周围净空，手放键盘【空格】键随时准备拍停，
+  并在另一终端备好：python E:\rm65\stop_rm65.py
+========================================================================

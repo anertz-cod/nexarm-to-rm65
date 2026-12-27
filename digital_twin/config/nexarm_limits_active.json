@@ -1,0 +1,62 @@
+{
+  "name": "nexarm_mujoco_active",
+  "note": "已通过 calibrate_mujoco_j6.py 校准 J6 活动范围与零位",
+  "joints_deg": {
+    "joint1": [
+      -175.0,
+      175.0
+    ],
+    "joint2": [
+      -107.65,
+      99.24
+    ],
+    "joint3": [
+      -254.19,
+      10.29
+    ],
+    "joint4": [
+      -29.31,
+      179.69
+    ],
+    "joint5": [
+      -119.75,
+      119.75
+    ],
+    "joint6": [
+      -63.17,
+      33.42
+    ]
+  },
+  "zero_offset_deg": {
+    "joint1": 0.0,
+    "joint2": -0.07,
+    "joint3": -170.86,
+    "joint4": 79.36,
+    "joint5": -0.0,
+    "joint6": 33.42
+  },
+  "start_pose_deg": {
+    "joint1": 0.0,
+    "joint2": -0.07,
+    "joint3": -170.86,
+    "joint4": 79.36,
+    "joint5": -0.0,
+    "joint6": 33.42
+  },
+  "joint_signs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    -1.0
+  ],
+  "j6_mapping": {
+    "sign": 1.0,
+    "scale": 1.0,
+    "rm65_soft_limit_deg": [
+      -170.0,
+      170.0
+    ]
+  },
+  "updated_at": "2026-12-24 20:15:52"
+}

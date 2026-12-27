@@ -1,1 +1,18 @@
 大学物理A下_知识点整理与解读.ipynb
+
+# Python 虚拟环境与缓存
+il_env/
+__pycache__/
+*.pyc
+*.pyo
+
+# MuJoCo 运行日志与自动生成的中间 XML
+MUJOCO_LOG.TXT
+digital_twin/generated/
+
+# 外部开源大模型资产（克隆后运行 python digital_twin/setup_assets.py 一键拉取）
+digital_twin/assets/
+
+# 模仿学习本地数据集与训练权重（体积较大，按 PARTNER_TRAINING_HANDOVER.md 本地生成/训练）
+digital_twin/sim_il/datasets/
+digital_twin/sim_il/outputs/

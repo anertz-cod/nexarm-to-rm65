@@ -1,0 +1,20 @@
+{
+  "name": "nexarm_urdf_original_backup",
+  "note": "官方 nexarm.urdf 原始限位备份（±2.09 rad ≈ ±119.75°），供后续真机 NexArm 到手校准对照与还原使用",
+  "joints_deg": {
+    "joint1": [-119.75, 119.75],
+    "joint2": [-119.75, 119.75],
+    "joint3": [-119.75, 119.75],
+    "joint4": [-119.75, 119.75],
+    "joint5": [-119.75, 119.75],
+    "joint6": [-90.0, 90.0]
+  },
+  "zero_offset_deg": {
+    "joint1": 0.0,
+    "joint2": 0.0,
+    "joint3": 0.0,
+    "joint4": 0.0,
+    "joint5": 0.0,
+    "joint6": 0.0
+  }
+}
