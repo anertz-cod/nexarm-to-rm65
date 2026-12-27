@@ -24,9 +24,24 @@ from lerobot.policies.factory import make_pre_post_processors
 from sim_env import RM65BCapSimEnv
 
 SIM_IL_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_MODEL_DIR = os.path.join(
-    SIM_IL_DIR, "outputs", "act_align_cap", "checkpoints", "last", "pretrained_model"
-)
+DEFAULT_CKPTS_ROOT = os.path.join(SIM_IL_DIR, "outputs", "act_align_cap", "checkpoints")
+DEFAULT_MODEL_DIR = os.path.join(DEFAULT_CKPTS_ROOT, "last", "pretrained_model")
+
+
+def resolve_model_dir(model_dir: str) -> str:
+    """若 Windows 未开启开发者模式导致 checkpoints/last 软链接未创建，自动定位最新编号 checkpoint。"""
+    if os.path.isdir(model_dir):
+        return model_dir
+    if os.path.isdir(DEFAULT_CKPTS_ROOT):
+        subs = sorted(
+            [
+                d for d in os.listdir(DEFAULT_CKPTS_ROOT)
+                if d.isdigit() and os.path.isdir(os.path.join(DEFAULT_CKPTS_ROOT, d, "pretrained_model"))
+            ]
+        )
+        if subs:
+            return os.path.join(DEFAULT_CKPTS_ROOT, subs[-1], "pretrained_model")
+    return model_dir
 
 
 def obs_to_policy_batch(obs: dict) -> dict:
@@ -49,6 +64,7 @@ def evaluate(
     seed: int = 2026,
     device: str = "cuda",
 ):
+    model_dir = resolve_model_dir(model_dir)
     if not os.path.isdir(model_dir):
         raise FileNotFoundError(f"未找到训练好的 ACT 模型目录: {model_dir}")
 
