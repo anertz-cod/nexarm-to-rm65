@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RM65 Bottle Grasp Studio — RM65-BI · Revo 2 左手 · 双 Astra Pro</title>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">跳转到主控制台</a>
+
+  <!-- ==================== Top Safety & Telemetry Header ==================== -->
+  <header class="topbar" role="banner">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
+          <circle cx="12" cy="12" r="4" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">RM65 BOTTLE GRASP STUDIO</h1>
+        <div class="brand-sub">RM65-BI · BrainCo Revo 2 Basic 左手 · 双 Orbbec Astra Pro</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <!-- SIM / REAL Switcher -->
+      <div class="segmented" role="group" aria-label="运行模式切换">
+        <button id="btn-mode-sim" type="button" class="active-sim" aria-pressed="true">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          SIM 仿真
+        </button>
+        <button id="btn-mode-real" type="button" aria-pressed="false">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
+          </svg>
+          REAL 真机
+        </button>
+      </div>
+
+      <!-- RM65 & Revo 2 Status Badges -->
+      <div id="pill-rm65" class="pill info" role="status" aria-live="polite">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="mono" id="txt-rm65-badge">RM65 SIM</span>
+      </div>
+
+      <div id="pill-revo2" class="pill info" role="status" aria-live="polite">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="mono" id="txt-revo2-badge">Revo 2 ID:126</span>
+      </div>
+
+      <!-- Thumb Aux ch1=900 Readiness Pill -->
+      <div id="pill-thumb" class="pill ok" role="status" aria-live="polite">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="mono" id="txt-thumb-badge">ch1=900 就绪</span>
+      </div>
+
+      <!-- 25s Thermal Watchdog Pill -->
+      <div id="pill-thermal" class="pill" role="status" aria-live="polite">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+        </svg>
+        <span class="mono" id="txt-thermal-badge">温控 25.0s</span>
+      </div>
+
+      <!-- Clear E-STOP (hidden unless active) + Prominent E-STOP -->
+      <button id="btn-clear-estop" type="button" class="btn-clear-estop hidden">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        解除急停
+      </button>
+
+      <button id="btn-estop" type="button" class="btn-estop" aria-label="全局紧急停止 (快捷键 Space)">
+        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        E-STOP (Space)
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== Main Workspace (62% Left / 38% Right) ==================== -->
+  <main id="main-workspace" class="workspace">
+    <!-- LEFT VIEWPORT: Dual Streams + Bottle HUD + 6-Stage Pipeline -->
+    <div class="col-viewport">
+      <!-- Dual Orbbec Astra Pro Live Streams -->
+      <section class="panel" aria-labelledby="heading-streams">
+        <div class="panel-header">
+          <h2 id="heading-streams" class="panel-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2" />
+            </svg>
+            双外置 Orbbec Astra Pro 实时立体视觉
+          </h2>
+          <div class="cam-toolbar">
+            <button id="btn-locate-now" type="button" class="btn-sm btn-primary">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><line x1="12" y1="2" x2="12" y2="6" /><line x1="12" y1="18" x2="12" y2="22" /><line x1="2" y1="12" x2="6" y2="12" /><line x1="18" y1="12" x2="22" y2="12" />
+              </svg>
+              双目 3D 定位
+            </button>
+            <button id="btn-clear-clicks" type="button" class="btn-sm">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              清除标点
+            </button>
+            <button id="btn-toggle-overview" type="button" class="btn-sm" aria-expanded="false">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
+              </svg>
+              3D 全景视窗
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Context-aware Click Hint Banner -->
+          <div id="click-mode-banner" class="click-mode-banner">
+            <span id="click-mode-text">点击模式：在 CAM 1 与 CAM 2 画面中点击水瓶中部，自动执行双目三角测距定位 3D 坐标</span>
+            <span class="mono" id="click-coords-summary">CAM1: -- | CAM2: --</span>
+          </div>
+
+          <!-- Side-by-Side Live Streams -->
+          <div class="cam-grid">
+            <div class="cam-card">
+              <div class="cam-viewport" id="viewport-front" role="button" tabindex="0" aria-label="CAM 1 前斜视角画面，点击标注目标像素点">
+                <img id="stream-front" src="/stream/front" alt="CAM 1 Front-Oblique Orbbec Astra Pro 实时流" />
+                <div class="cam-hud-top">
+                  <span class="cam-badge">CAM 1 · Front-Oblique</span>
+                  <span id="fps-front" class="cam-badge mono">-- FPS</span>
+                </div>
+                <div class="cam-hud-bottom">
+                  <span id="click-front-badge" class="cam-badge mono">点击标注: 未选</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cam-card">
+              <div class="cam-viewport" id="viewport-side" role="button" tabindex="0" aria-label="CAM 2 侧斜视角画面，点击标注目标像素点">
+                <img id="stream-side" src="/stream/side" alt="CAM 2 Side-Oblique Orbbec Astra Pro 实时流" />
+                <div class="cam-hud-top">
+                  <span class="cam-badge">CAM 2 · Side-Oblique</span>
+                  <span id="fps-side" class="cam-badge mono">-- FPS</span>
+                </div>
+                <div class="cam-hud-bottom">
+                  <span id="click-side-badge" class="cam-badge mono">点击标注: 未选</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggleable 3D Overview Mini-View -->
+          <div id="overview-drawer" class="overview-drawer hidden">
+            <img id="stream-overview" alt="MuJoCo 3D 全景辅助视角" />
+            <div class="overview-meta">
+              <strong style="color:var(--color-foreground);">3D 全局姿态辅助视图 (Overview)</strong>
+              <span>用于实时观察 RM65 -X 侧向包络轨迹、大拇指大关节张角与水瓶抬升状态。</span>
+              <span class="mono" id="overview-flange-txt">法兰 XYZ: -- mm</span>
+            </div>
+          </div>
+
+          <!-- Live Triangulated 3D HUD Strip -->
+          <div class="hud-grid-4">
+            <div class="metric-box">
+              <div class="metric-label">双目三角定位 3D (X, Y, Z)</div>
+              <div id="hud-bottle-3d" class="metric-val mono">-- , -- , --</div>
+              <div id="hud-bottle-src" class="metric-sub mono">来源: 未定位 (mm)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">双目射线交会误差</div>
+              <div id="hud-ray-gap" class="metric-val mono">-- mm</div>
+              <div id="hud-calib-mode" class="metric-sub mono">标定: SIM_EXACT</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">水瓶垂直抬升高度</div>
+              <div id="hud-bottle-lift" class="metric-val mono">0.0 mm</div>
+              <div id="hud-bottle-mass" class="metric-sub mono">当前质量: 380 g</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">水瓶倾斜 / 倒瓶监测</div>
+              <div id="hud-bottle-tilt" class="metric-val mono ok">0.0 deg · 直立</div>
+              <div id="hud-stage-txt" class="metric-sub mono">状态: IDLE</div>
+            </div>
+          </div>
+
+          <!-- SIM Bottle Mass & Randomize Toolbar -->
+          <div id="sim-bottle-toolbar" class="sim-bottle-bar">
+            <span class="sim-bottle-bar-label">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M9 2h6v3l2 3v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-3V2z" />
+              </svg>
+              SIM 盒马水瓶测试场景
+            </span>
+            <div class="btn-group">
+              <button type="button" class="btn-sm btn-mass" data-mass="0.05">空瓶 50g</button>
+              <button type="button" class="btn-sm btn-mass active" data-mass="0.38">半瓶 380g</button>
+              <button type="button" class="btn-sm btn-mass" data-mass="0.58">满瓶 580g</button>
+              <button id="btn-sim-random-bottle" type="button" class="btn-sm btn-amber">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                随机摆瓶
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Stage Bottle-Grasp Automation Pipeline & Live Console -->
+      <section class="panel" aria-labelledby="heading-pipeline">
+        <div class="panel-header">
+          <h2 id="heading-pipeline" class="panel-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            6 阶段竖直水瓶自动化抓取状态机
+          </h2>
+          <span id="pipeline-busy-badge" class="pill mono" style="min-height:28px;">待命 IDLE</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="stepper-grid" role="group" aria-label="6 阶段单步触发">
+            <button type="button" class="step-btn" data-stage="PREP_THUMB_AUX_MAX">
+              <span class="step-num">STAGE 01</span>
+              <span class="step-name">大拇指预备</span>
+            </button>
+            <button type="button" class="step-btn" data-stage="LOCATE_BOTTLE">
+              <span class="step-num">STAGE 02</span>
+              <span class="step-name">双目定位</span>
+            </button>
+            <button type="button" class="step-btn" data-stage="PRE_APPROACH">
+              <span class="step-num">STAGE 03</span>
+              <span class="step-name">预接近 11cm</span>
+            </button>
+            <button type="button" class="step-btn" data-stage="ENVELOP_APPROACH">
+              <span class="step-num">STAGE 04</span>
+              <span class="step-name">掌心包络</span>
+            </button>
+            <button type="button" class="step-btn" data-stage="PROPRIOCEPTIVE_WRAP">
+              <span class="step-num">STAGE 05</span>
+              <span class="step-name">柔顺发力握持</span>
+            </button>
+            <button type="button" class="step-btn" data-stage="LIFT_VERIFY">
+              <span class="step-num">STAGE 06</span>
+              <span class="step-name">抬升 +110mm</span>
+            </button>
+          </div>
+
+          <div class="grasp-action-bar">
+            <label for="sel-auto-preset" class="mono" style="font-size:11.5px;color:var(--color-muted-foreground);">发力档位</label>
+            <select id="sel-auto-preset" aria-label="自动抓瓶发力预设">
+              <option value="empty_pet">空瓶防压扁 (180mA)</option>
+              <option value="half_bottle" selected>半瓶稳握 (280mA)</option>
+              <option value="full_550g">满瓶 550g 防滑 (380mA)</option>
+            </select>
+
+            <button id="btn-run-full-grasp" type="button" class="btn-hero-run btn-emerald">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              一键按序抓瓶
+            </button>
+
+            <button id="btn-cancel-motion" type="button" class="btn-hero-run btn-danger-outline">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" />
+              </svg>
+              停止动作
+            </button>
+
+            <button id="btn-run-act" type="button" class="btn-hero-run">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+              </svg>
+              <span id="txt-act-btn">运行 ACT 策略 (SIM)</span>
+            </button>
+          </div>
+
+          <div id="event-log" class="event-log" aria-label="系统事件日志" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT CONTROL DOCK (~38% width, 3 Tabs) -->
+    <aside class="col-dock" aria-label="机器人与标定控制坞">
+      <section class="panel">
+        <div class="dock-tabs" role="tablist" aria-label="控制面板切换">
+          <button id="tab-btn-arm" class="dock-tab" type="button" role="tab" aria-selected="true" aria-controls="tab-pane-arm">
+            RM65 遥操作
+          </button>
+          <button id="tab-btn-hand" class="dock-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-pane-hand">
+            Revo 2 位置与发力
+          </button>
+          <button id="tab-btn-calib" class="dock-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-pane-calib">
+            双相机标定
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: RM65 遥操作 ==================== -->
+        <div id="tab-pane-arm" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-arm">
+          <!-- Flange Z Height Safety Fence Bar -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>法兰 Z 安全围栏 (&gt;= 50 mm 硬拦截)</span>
+              <span id="txt-flange-z" class="mono" style="color:var(--color-accent);">Z = -- mm</span>
+            </div>
+            <div class="progress-track" aria-label="法兰 Z 高度相对 50mm 安全线">
+              <div id="bar-flange-z" class="progress-fill" style="width:55%;"></div>
+            </div>
+            <div class="mono" id="txt-flange-pose" style="font-size:11px;color:var(--color-muted-foreground);">
+              XYZ: --, --, -- mm | RPY: --, --, -- deg
+            </div>
+          </div>
+
+          <!-- Speed Cap & Start Pose -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>速度上限与舒适预备位</span>
+              <span id="txt-speed-cap" class="mono">36.0 deg/s</span>
+            </div>
+            <div class="slider-row" style="grid-template-columns: 70px minmax(0,1fr) 72px;">
+              <label for="slider-speed" class="slider-label">速度限幅</label>
+              <input id="slider-speed" type="range" min="4" max="60" step="2" value="36" />
+              <span id="txt-speed-hard" class="slider-val mono">MAX 60</span>
+            </div>
+            <button id="btn-start-pose" type="button" class="btn-primary" style="width:100%;">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+              回到 -X 侧向抓瓶预备位 (同步 ch1=900)
+            </button>
+          </div>
+
+          <!-- Cartesian Jog Keypad + Keyboard Toggle -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>笛卡尔点动 (基座坐标系)</span>
+              <div class="btn-group">
+                <button type="button" class="btn-sm btn-step" data-step="5" style="min-height:28px;padding:0 7px;">5mm</button>
+                <button type="button" class="btn-sm btn-step active btn-primary" data-step="15" style="min-height:28px;padding:0 7px;">15mm</button>
+                <button type="button" class="btn-sm btn-step" data-step="30" style="min-height:28px;padding:0 7px;">30mm</button>
+              </div>
+            </div>
+            <div class="jog-grid">
+              <button type="button" class="jog-btn" data-jog="x+">X+ (W)</button>
+              <button type="button" class="jog-btn" data-jog="x-">X- (S)</button>
+              <button type="button" class="jog-btn" data-jog="y+">Y+ (A)</button>
+              <button type="button" class="jog-btn" data-jog="y-">Y- (D)</button>
+              <button type="button" class="jog-btn" data-jog="z+">Z+ (R)</button>
+              <button type="button" class="jog-btn" data-jog="z-">Z- (F)</button>
+              <button type="button" class="jog-btn" data-jog="yaw+">Yaw+ (Q)</button>
+              <button type="button" class="jog-btn" data-jog="yaw-">Yaw- (E)</button>
+            </div>
+            <label class="checkbox-label" for="chk-kbd-teleop">
+              <input id="chk-kbd-teleop" type="checkbox" />
+              <span>启用键盘遥操 (W/S/A/D/R/F/Q/E；Space 始终触发 E-STOP)</span>
+            </label>
+          </div>
+
+          <!-- 6-Axis Joint Sliders -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>6 轴关节角微调 (J1..J6)</span>
+              <button id="btn-apply-joints" type="button" class="btn-sm btn-primary" style="min-height:30px;">下发关节目标</button>
+            </div>
+            <div id="joint-sliders" class="slider-list"></div>
+          </div>
+
+          <!-- LeRobot 15 Hz 12D Recorder -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>LeRobot 15 Hz 12D 数据录制</span>
+              <span id="txt-rec-badge" class="mono" style="color:var(--color-muted-foreground);">已存 0 条 / 0 帧</span>
+            </div>
+            <div class="mono" id="txt-rec-live" style="font-size:11px;color:var(--color-muted-foreground);">
+              待机 · web_teleop_bottle (6D 臂 + 6D 手 + 双 Astra RGB)
+            </div>
+            <div class="btn-group">
+              <button id="btn-rec-start" type="button" class="btn-sm btn-amber" style="flex:1;">开始录制</button>
+              <button id="btn-rec-save" type="button" class="btn-sm btn-emerald" style="flex:1;" disabled>停止并保存</button>
+              <button id="btn-rec-discard" type="button" class="btn-sm" disabled>丢弃</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: Revo 2 位置与发力 ==================== -->
+        <div id="tab-pane-hand" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-hand" hidden>
+          <!-- Hero Card: Thumb Aux Max ch1=900 -->
+          <div class="hero-thumb-card">
+            <div class="subcard-title">
+              <span>大拇指大关节张角预备 (抗 63 mm 瓶身直径)</span>
+              <span id="txt-aperture-val" class="mono" style="color:#6EE7B7;">105.1 / 128.7 mm</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:var(--color-muted-foreground);">
+              指腹净宽 vs 盒马水瓶 63 mm 瓶身 · 推荐抓取前始终保持 ch1=900
+            </div>
+            <div class="progress-track" aria-label="当前虎口开口宽度">
+              <div id="bar-aperture" class="progress-fill" style="width:92%;"></div>
+            </div>
+            <button id="btn-thumb-max" type="button" class="btn-emerald" style="width:100%;min-height:44px;">
+              <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />
+                <path d="M6 14v-1a2 2 0 0 0-4 0v3a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8v-5a2 2 0 0 0-4 0" />
+              </svg>
+              大拇指大关节最大位 (ch1=900, ch0/2..5=60)
+            </button>
+          </div>
+
+          <!-- Force/Current Control Panel (1060..1061) -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>发力控制面板 (1060..1061 电流/力矩输出)</span>
+              <span id="txt-thermal-panel" class="mono" style="color:var(--color-warning);">25.0s 看门狗待机</span>
+            </div>
+            <div class="progress-track" aria-label="25秒连续发力过热保护倒计时">
+              <div id="bar-thermal" class="progress-fill info" style="width:100%;"></div>
+            </div>
+
+            <div class="preset-grid-4">
+              <button type="button" class="preset-btn" data-preset="empty_pet">
+                <span>空瓶防压扁 (180mA)</span>
+                <small class="mono">160/220/180/180/160/140</small>
+              </button>
+              <button type="button" class="preset-btn" data-preset="half_bottle">
+                <span>半瓶稳握 (280mA)</span>
+                <small class="mono">240/280/280/280/240/200</small>
+              </button>
+              <button type="button" class="preset-btn" data-preset="full_550g">
+                <span>满瓶防滑 (380mA)</span>
+                <small class="mono">340/360/380/380/340/280</small>
+              </button>
+              <button type="button" class="preset-btn preset-release" data-preset="release">
+                <span>立即卸力 (0mA)</span>
+                <small class="mono">清零电流 + 恢复自然开度</small>
+              </button>
+            </div>
+
+            <div id="force-sliders" class="slider-list"></div>
+
+            <div class="btn-group">
+              <button id="btn-apply-force" type="button" class="btn-amber" style="flex:1;">
+                下发自定义发力 (1060..1061)
+              </button>
+              <button id="btn-release-force" type="button" class="btn-danger-outline">
+                全部归零
+              </button>
+            </div>
+          </div>
+
+          <!-- Live 6-Channel Current Meters -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>6 通道实时电流与接触监测</span>
+              <span class="mono" style="font-size:11px;color:var(--color-muted-foreground);">ch1 上限 480mA / 其余 650mA</span>
+            </div>
+            <div id="current-meters" class="meter-list"></div>
+          </div>
+
+          <!-- Single-Finger Position Fine-Tuning (1052..1054) -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>单指位置微调 (1052..1054, 55..950)</span>
+              <button id="btn-apply-hand-pos" type="button" class="btn-sm btn-primary" style="min-height:30px;">下发 6 指位置</button>
+            </div>
+            <div id="pos-sliders" class="slider-list"></div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: 双相机标定 ==================== -->
+        <div id="tab-pane-calib" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-calib" hidden>
+          <!-- Camera Auto-Scanner & Exposure Config -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>双 Astra Pro 设备扫描与曝光配置</span>
+              <button id="btn-scan-cams" type="button" class="btn-sm btn-primary" style="min-height:32px;">扫描摄像头 (0..5)</button>
+            </div>
+
+            <div id="scanned-cams-box" class="mono" style="font-size:11px;color:var(--color-muted-foreground);">
+              尚未扫描（点击上方按钮枚举本机 USB 相机索引）
+            </div>
+
+            <div class="form-row">
+              <label for="inp-cam1-idx" class="mono">CAM1</label>
+              <input id="inp-cam1-idx" type="number" min="0" max="9" value="1" class="text-input text-input-sm mono" />
+              <label for="inp-cam2-idx" class="mono">CAM2</label>
+              <input id="inp-cam2-idx" type="number" min="0" max="9" value="2" class="text-input text-input-sm mono" />
+              <select id="sel-cam-source" class="text-input" aria-label="双目视频源">
+                <option value="SIM">SIM 虚拟相机</option>
+                <option value="REAL">REAL 硬件 Astra</option>
+              </select>
+            </div>
+
+            <div class="form-row" style="justify-content:space-between;">
+              <label class="checkbox-label" for="chk-exp-lock">
+                <input id="chk-exp-lock" type="checkbox" />
+                <span>锁定手动曝光</span>
+              </label>
+              <div class="form-row">
+                <label for="slider-exp" class="mono">曝光</label>
+                <input id="slider-exp" type="range" min="-11" max="-1" step="1" value="-6" style="width:110px;" />
+                <span id="txt-exp-val" class="mono">-6</span>
+              </div>
+            </div>
+
+            <button id="btn-apply-cam-cfg" type="button" style="width:100%;">应用双相机配置</button>
+          </div>
+
+          <!-- Eye-to-Hand Sample Capture & Solver -->
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>眼在手外手眼标定 (RM65 FK 3D + 双视图 2D)</span>
+              <span id="txt-calib-cnt" class="mono" style="color:var(--color-warning);">0 / >=6 样本</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--color-muted-foreground);">
+              步骤：移动 RM65 至 6 组以上非共面姿态，分别在左侧 CAM 1 与 CAM 2 点击法兰中心，再点「采集样本」。
+            </div>
+
+            <div class="btn-group">
+              <button id="btn-calib-add" type="button" class="btn-primary" style="flex:1;">采集当前标定样本</button>
+              <button id="btn-calib-clear" type="button" class="btn-danger-outline">清空</button>
+            </div>
+
+            <div class="calib-table-wrap">
+              <table class="calib-table mono">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Flange XYZ (mm)</th>
+                    <th>CAM1 (px)</th>
+                    <th>CAM2 (px)</th>
+                  </tr>
+                </thead>
+                <tbody id="calib-table-body">
+                  <tr><td colspan="4" style="color:var(--color-muted-foreground);">暂无标定采样点</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <button id="btn-calib-solve" type="button" class="btn-emerald" style="width:100%;min-height:44px;">
+              解算手眼标定 (PnP + SVD) 并保存 JSON
+            </button>
+
+            <div class="hud-grid-4" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+              <div class="metric-box">
+                <div class="metric-label">重投影 RMS 误差</div>
+                <div id="txt-calib-rms" class="metric-val mono">-- px</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">3D 三角重建误差</div>
+                <div id="txt-calib-3d" class="metric-val mono">-- mm</div>
+              </div>
+            </div>
+            <div id="txt-calib-path" class="mono" style="font-size:10.5px;color:var(--color-muted-foreground);word-break:break-all;">
+              标定文件: --
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ==================== REAL Mode Safety Confirmation Modal ==================== -->
+  <div id="real-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="real-modal-title">
+    <div class="modal-dialog">
+      <h2 id="real-modal-title" class="modal-title">
+        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        切换至 REAL 真机模式安全确认
+      </h2>
+      <div style="font-size:12px;color:var(--color-muted-foreground);">
+        即将连接真实 RM65-BI 机械臂与 BrainCo Revo 2 左手 (ID=126)。速度硬上限 20 deg/s，法兰 Z 安全围栏 50 mm，过热看门狗 25 s。
+      </div>
+      <div class="modal-field">
+        <label for="inp-real-ip">RM65 IP 地址</label>
+        <input id="inp-real-ip" type="text" class="text-input mono" value="192.168.31.18" />
+      </div>
+      <div class="modal-field">
+        <label for="inp-real-port">RM65 TCP 端口</label>
+        <input id="inp-real-port" type="number" class="text-input mono" value="8080" />
+      </div>
+      <label class="checkbox-label" for="chk-real-readonly">
+        <input id="chk-real-readonly" type="checkbox" checked />
+        <span>只读安全监测模式 (readonly=True，允许遥测/视觉/标定读数，拦截所有机械臂与灵巧手写指令)</span>
+      </label>
+      <div class="modal-field">
+        <label for="inp-real-confirm">请输入大写 <strong class="mono" style="color:#FDE68A;">YES</strong> 确认连接真机</label>
+        <input id="inp-real-confirm" type="text" class="text-input mono" placeholder="输入 YES" autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button id="btn-real-cancel" type="button">取消</button>
+        <button id="btn-real-confirm" type="button" class="btn-amber">确认接入 REAL 真机</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<mujoco model="rm65_revo2_left_nongfu_550">
+  <compiler angle="radian"/>
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic" iterations="60" noslip_iterations="8"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+
+  <default>
+    <default class="rm65_main">
+      <default class="rm65_revo2_main">
+        <default class="rm65_revo2_visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+        </default>
+        <default class="rm65_revo2_collision">
+          <geom type="mesh" group="3"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="nongfu_550_body_mesh" file="E:/rm65/digital_twin/bottle_grasp/generated/multi_bottle/nongfu_550_body.stl"/>
+    <mesh name="nongfu_550_cap_mesh" file="E:/rm65/digital_twin/bottle_grasp/generated/multi_bottle/nongfu_550_cap.stl"/>
+    <mesh name="rm65_rm65_base_link" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/base_link.STL"/>
+    <mesh name="rm65_rm65_link_1" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_1.STL"/>
+    <mesh name="rm65_rm65_link_2" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_2.STL"/>
+    <mesh name="rm65_rm65_link_3" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_3.STL"/>
+    <mesh name="rm65_rm65_link_4" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_4.STL"/>
+    <mesh name="rm65_rm65_link_5" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_5.STL"/>
+    <mesh name="rm65_rm65_link_6" file="E:/rm65/digital_twin/assets/rm_models/RM65/urdf/RM65-B/meshes/link_6.STL"/>
+    <mesh name="rm65_revo2_left_hand_base_link_visual_0_left_base_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_base_link.STL"/>
+    <mesh name="rm65_revo2_left_hand_base_link_visual_1_left_base_visual_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_base_visual_link.STL"/>
+    <mesh name="rm65_revo2_left_hand_base_link_collision_0_left_base_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_base_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_metacarpal_link_visual_0_left_thumb_metacarpal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_thumb_metacarpal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_metacarpal_link_collision_0_left_thumb_metacarpal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_thumb_metacarpal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_proximal_link_visual_0_left_thumb_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_thumb_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_proximal_link_visual_1_left_thumb_proximal_visual_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_thumb_proximal_visual_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_proximal_link_collision_0_left_thumb_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_thumb_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_distal_link_visual_0_left_thumb_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_thumb_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_distal_link_collision_0_left_thumb_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_thumb_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_touch_link_visual_0_left_thumb_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_thumb_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_thumb_touch_link_collision_0_left_thumb_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_thumb_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_index_proximal_link_visual_0_left_index_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_index_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_index_proximal_link_collision_0_left_index_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_index_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_index_distal_link_visual_0_left_index_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_index_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_index_distal_link_collision_0_left_index_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_index_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_index_touch_link_visual_0_left_index_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_index_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_index_touch_link_collision_0_left_index_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_index_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_proximal_link_visual_0_left_middle_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_middle_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_proximal_link_collision_0_left_middle_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_middle_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_distal_link_visual_0_left_middle_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_middle_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_distal_link_collision_0_left_middle_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_middle_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_touch_link_visual_0_left_middle_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_middle_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_middle_touch_link_collision_0_left_middle_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_middle_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_proximal_link_visual_0_left_ring_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_ring_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_proximal_link_collision_0_left_ring_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_ring_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_distal_link_visual_0_left_ring_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_ring_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_distal_link_collision_0_left_ring_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_ring_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_touch_link_visual_0_left_ring_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_ring_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_ring_touch_link_collision_0_left_ring_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_ring_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_proximal_link_visual_0_left_pinky_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_pinky_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_proximal_link_collision_0_left_pinky_proximal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_pinky_proximal_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_distal_link_visual_0_left_pinky_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_pinky_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_distal_link_collision_0_left_pinky_distal_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_pinky_distal_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_touch_link_visual_0_left_pinky_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/visual/left/left_pinky_touch_link.STL"/>
+    <mesh name="rm65_revo2_left_pinky_touch_link_collision_0_left_pinky_touch_link" file="E:/rm65/digital_twin/assets/revo2/brainco-description/revo2_system/meshes/hands/collision/left/left_pinky_touch_link.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom name="work_table" size="0.95 0.72 0.02" pos="-0.3 0 -0.02" type="box" friction="0.9 0.01 0.002" solref="0.008" rgba="0.22 0.25 0.3 1"/>
+    <geom name="pad_rm65" size="0.125 0.001" pos="0 0 0.001" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.24 0.6 0.92 0.55"/>
+    <geom name="bottle_zone_mat" size="0.095 0.115 0.001" pos="-0.52 0 0.001" type="box" contype="0" conaffinity="0" group="1" rgba="0.15 0.19 0.24 1"/>
+    <geom name="bottle_zone_line_north" size="0.095 0.003 0.0004" pos="-0.52 0.112 0.0021" type="box" contype="0" conaffinity="0" group="1" rgba="0.95 0.78 0.18 0.95"/>
+    <geom name="bottle_zone_line_south" size="0.095 0.003 0.0004" pos="-0.52 -0.112 0.0021" type="box" contype="0" conaffinity="0" group="1" rgba="0.95 0.78 0.18 0.95"/>
+    <geom name="bottle_zone_line_east" size="0.003 0.115 0.0004" pos="-0.428 0 0.0021" type="box" contype="0" conaffinity="0" group="1" rgba="0.95 0.78 0.18 0.95"/>
+    <geom name="bottle_zone_line_west" size="0.003 0.115 0.0004" pos="-0.612 0 0.0021" type="box" contype="0" conaffinity="0" group="1" rgba="0.95 0.78 0.18 0.95"/>
+    <geom name="astra_front_stand_pole" size="0.0085 0.22" pos="-0.498501 -0.515969 0.22" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.32 0.36 0.42 0.85"/>
+    <geom name="astra_front_stand_foot" size="0.036 0.004" pos="-0.498501 -0.515969 0.004" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.22 0.25 0.3 1"/>
+    <geom name="astra_side_stand_pole" size="0.0085 0.13" pos="-0.95087 0.258522 0.13" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.32 0.36 0.42 0.85"/>
+    <geom name="astra_side_stand_foot" size="0.036 0.004" pos="-0.95087 0.258522 0.004" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.22 0.25 0.3 1"/>
+    <camera name="overview_cam" pos="-0.28 -1.32 0.84" quat="0.842277 0.538581 0.0120517 0.0188475" fovy="48"/>
+    <light pos="-0.45 -1.1 1.8" dir="0 0.481919 -0.876216" diffuse="0.85 0.85 0.85"/>
+    <light pos="-1.2 0.8 1.4" dir="0.379642 -0.379642 -0.843649" diffuse="0.48 0.5 0.55"/>
+    <light pos="0.6 0.6 1.5" dir="-0.390935 -0.304061 -0.868744" diffuse="0.35 0.36 0.4"/>
+    <body name="water_bottle" pos="-0.52 0 0">
+      <inertial pos="0 0 0.0815491" mass="0.4625" diaginertia="0.00104017 0.00104017 0.000204476"/>
+      <joint name="water_bottle_freejoint" type="free"/>
+      <geom name="bottle_body_visual" type="mesh" contype="0" conaffinity="0" mass="0" rgba="0.93 0.93 0.95 0.45" mesh="nongfu_550_body_mesh"/>
+      <geom name="bottle_water_visual" size="0.02825 0.0714" pos="0 0 0.0794" type="cylinder" contype="0" conaffinity="0" mass="0" rgba="0.76 0.88 0.95 0.34"/>
+      <geom name="bottle_label_visual" size="0.03115 0.024" pos="0 0 0.116" type="cylinder" contype="0" conaffinity="0" mass="0" rgba="0.84 0.14 0.16 1"/>
+      <geom name="bottle_label_band" size="0.03145 0.0055" pos="0 0 0.116" type="cylinder" contype="0" conaffinity="0" mass="0" rgba="0.97 0.97 0.97 1"/>
+      <geom name="bottle_cap_visual" type="mesh" contype="0" conaffinity="0" mass="0" rgba="0.86 0.11 0.13 1" mesh="nongfu_550_cap_mesh"/>
+      <geom name="bottle_col_bottom" size="0.029 0.003" pos="0 0 0.003" type="cylinder" conaffinity="3" group="3" friction="0.9 0.01 0.002" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_lower" size="0.0318 0.043" pos="0 0 0.049" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_waist" size="0.03075 0.024" pos="0 0 0.116" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_upper" size="0.0318 0.012" pos="0 0 0.152" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_shoulder1" size="0.0278 0.011" pos="0 0 0.175" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_shoulder2" size="0.0218 0.006" pos="0 0 0.192" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_neck" size="0.01485 0.006" pos="0 0 0.204" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <geom name="bottle_col_cap" size="0.01565 0.006" pos="0 0 0.216" type="cylinder" conaffinity="3" group="3" priority="1" friction="0.68 0.015 0.003" solref="0.01" solimp="0.9 0.95 0.002" mass="0" rgba="0.4 0.8 0.7 0.3"/>
+      <site name="bottle_mid_site" pos="0 0 0.112" size="0.004" rgba="0.95 0.82 0.15 0"/>
+      <site name="bottle_cap_site" pos="0 0 0.216" size="0.004" rgba="0.95 0.55 0.15 0"/>
+    </body>
+    <body name="astra_front_body" pos="-0.5 -0.48 0.46" quat="0.889555 0.456354 0.00950324 0.0185244">
+      <geom name="astra_front_housing" size="0.0825 0.015 0.02" pos="0 0 0.022" type="box" contype="0" conaffinity="0" rgba="0.1 0.11 0.14 1"/>
+      <geom name="astra_front_front_panel" size="0.078 0.012 0.0015" pos="0 0 0.0015" type="box" contype="0" conaffinity="0" rgba="0.04 0.05 0.07 1"/>
+      <geom name="astra_front_ir_proj" size="0.0085 0.0015" pos="-0.052 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.35 0.12 0.18 1"/>
+      <geom name="astra_front_rgb_lens" size="0.0085 0.0015" type="cylinder" contype="0" conaffinity="0" rgba="0.16 0.62 0.95 1"/>
+      <geom name="astra_front_ir_cam" size="0.0085 0.0015" pos="0.052 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.22 0.28 0.36 1"/>
+      <camera name="astra_front_cam" pos="0 0 -0.006" fovy="49.5"/>
+    </body>
+    <body name="astra_side_body" pos="-0.92 0.24 0.28" quat="-0.402307 -0.284431 0.502359 0.710552">
+      <geom name="astra_side_housing" size="0.0825 0.015 0.02" pos="0 0 0.022" type="box" contype="0" conaffinity="0" rgba="0.1 0.11 0.14 1"/>
+      <geom name="astra_side_front_panel" size="0.078 0.012 0.0015" pos="0 0 0.0015" type="box" contype="0" conaffinity="0" rgba="0.04 0.05 0.07 1"/>
+      <geom name="astra_side_ir_proj" size="0.0085 0.0015" pos="-0.052 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.35 0.12 0.18 1"/>
+      <geom name="astra_side_rgb_lens" size="0.0085 0.0015" type="cylinder" contype="0" conaffinity="0" rgba="0.16 0.62 0.95 1"/>
+      <geom name="astra_side_ir_cam" size="0.0085 0.0015" pos="0.052 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.22 0.28 0.36 1"/>
+      <camera name="astra_side_cam" pos="0 0 -0.006" fovy="49.5"/>
+    </body>
+    <body name="rm65_base_link" gravcomp="1">
+      <inertial pos="-0.00049987 -5.2709e-05 0.060019" quat="0.996756 0.0010166 -0.0229987 -0.0771247" mass="1.862" diaginertia="0.00172544 0.00170461 0.000899831"/>
+      <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_base_link"/>
+      <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_base_link"/>
+      <body name="rm65_link_1" pos="0 0 0.2405" gravcomp="1">
+        <inertial pos="0.000941 0.007803 -0.10744" quat="0.997511 -0.0583785 0.00606547 -0.0390687" mass="1.51" diaginertia="0.00266445 0.00233888 0.00165429"/>
+        <joint name="rm65_joint_1" pos="0 0 0" axis="0 0 1" range="-3.106 3.106" actuatorfrcrange="-60 60" armature="0.18" damping="32"/>
+        <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_1"/>
+        <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_1"/>
+        <body name="rm65_link_2" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+          <inertial pos="0.183722 0.000103 -0.001665" quat="0.457963 0.540039 0.527633 0.469288" mass="1.653" diaginertia="0.0147139 0.0144956 0.00145099"/>
+          <joint name="rm65_joint_2" pos="0 0 0" axis="0 0 1" range="-2.2689 2.2689" actuatorfrcrange="-60 60" armature="0.18" damping="36"/>
+          <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_2"/>
+          <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_2"/>
+          <body name="rm65_link_3" pos="0.256 0 0" quat="0.707105 0 0 0.707108" gravcomp="1">
+            <inertial pos="2.9e-05 -0.090105 0.004039" quat="0.440332 0.546035 -0.554361 0.447925" mass="0.726" diaginertia="0.00137906 0.00135087 0.000312565"/>
+            <joint name="rm65_joint_3" pos="0 0 0" axis="0 0 1" range="-2.356 2.356" actuatorfrcrange="-30 30" armature="0.18" damping="28"/>
+            <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_3"/>
+            <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_3"/>
+            <body name="rm65_link_4" pos="0 -0.21 0" quat="0.707105 0.707108 0 0" gravcomp="1">
+              <inertial pos="7e-06 -0.009486 -0.008041" quat="0.997996 0.0631732 0.00130193 -0.00341789" mass="0.671" diaginertia="0.000690229 0.000554914 0.000423747"/>
+              <joint name="rm65_joint_4" pos="0 0 0" axis="0 0 1" range="-3.106 3.106" actuatorfrcrange="-10 10" armature="0.18" damping="16"/>
+              <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_4"/>
+              <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_4"/>
+              <body name="rm65_link_5" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                <inertial pos="3.2e-05 -0.083769 0.002326" quat="0.438163 0.534713 -0.558183 0.458833" mass="0.647" diaginertia="0.000843948 0.000834034 0.000259551"/>
+                <joint name="rm65_joint_5" pos="0 0 0" axis="0 0 1" range="-2.234 2.234" actuatorfrcrange="-10 10" armature="0.18" damping="14"/>
+                <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_5"/>
+                <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_5"/>
+                <body name="rm65_link_6" pos="0 -0.144 0" quat="0.707105 0.707108 0 0" gravcomp="1">
+                  <inertial pos="-0.000569 0.00029 -0.010569" quat="0.000385102 0.70742 5.61484e-05 0.706793" mass="0.104" diaginertia="5.52e-05 3.604e-05 3.043e-05"/>
+                  <joint name="rm65_joint_6" pos="0 0 0" axis="0 0 1" range="-6.28 6.28" actuatorfrcrange="-10 10" armature="0.18" damping="10"/>
+                  <geom type="mesh" contype="0" conaffinity="0" density="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_6"/>
+                  <geom type="mesh" contype="0" conaffinity="0" rgba="0.86 0.9 0.96 1" mesh="rm65_rm65_link_6"/>
+                  <site name="rm65_ee_site" pos="0 0 0" size="0.008" rgba="0.18 0.9 0.52 0.95"/>
+                  <body name="rm65_revo2_left_hand_base_link" gravcomp="1">
+                    <inertial pos="-0.00500692 0.00319515 0.044049" quat="0.99715 0.0723517 -0.0130137 -0.0169397" mass="0.238" diaginertia="0.000212599 0.000161865 7.5536e-05"/>
+                    <geom name="rm65_revo2_left_hand_base_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_hand_base_link_visual_0_left_base_link"/>
+                    <geom name="rm65_revo2_left_hand_base_link_visual_1" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_hand_base_link_visual_1_left_base_visual_link"/>
+                    <geom name="rm65_revo2_left_hand_base_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_hand_base_link_collision_0_left_base_link"/>
+                    <site name="rm65_revo2_palm_pocket_site" pos="0.052 0 0.088" size="0.006" rgba="0.2 0.94 0.62 0.85"/>
+                    <body name="rm65_revo2_left_thumb_metacarpal_link" pos="0.0045 -0.019 0.027825" quat="0.99648 0 0 0.0838365" gravcomp="1">
+                      <inertial pos="5.24481e-05 -0.00641271 -0.00389993" quat="0.969848 0.0575206 -0.0140212 0.23641" mass="0.01" diaginertia="1.05317e-06 9.86915e-07 3.13264e-07"/>
+                      <joint name="rm65_revo2_left_thumb_metacarpal_joint" pos="0 0 0" axis="0 0 1" range="0 1.57" actuatorfrclimited="false" armature="0.025" damping="0.55"/>
+                      <geom name="rm65_revo2_left_thumb_metacarpal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_thumb_metacarpal_link_visual_0_left_thumb_metacarpal_link"/>
+                      <geom name="rm65_revo2_left_thumb_metacarpal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_thumb_metacarpal_link_collision_0_left_thumb_metacarpal_link"/>
+                      <body name="rm65_revo2_left_thumb_proximal_link" pos="0 -0.014227 0" quat="0.986557 -0.0765206 0.124804 -0.0726253" gravcomp="1">
+                        <inertial pos="-5.35927e-07 -0.0279102 -0.00216906" quat="0.499295 0.500704 -0.500704 0.499295" mass="0.05" diaginertia="1.15657e-05 1.10415e-05 1.77869e-06"/>
+                        <joint name="rm65_revo2_left_thumb_proximal_joint" pos="0 0 0" axis="-1 0 0" range="0 1.03" actuatorfrclimited="false" armature="0.015" damping="0.3"/>
+                        <geom name="rm65_revo2_left_thumb_proximal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_thumb_proximal_link_visual_0_left_thumb_proximal_link"/>
+                        <geom name="rm65_revo2_left_thumb_proximal_link_visual_1" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_thumb_proximal_link_visual_1_left_thumb_proximal_visual_link"/>
+                        <geom name="rm65_revo2_left_thumb_proximal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_thumb_proximal_link_collision_0_left_thumb_proximal_link"/>
+                        <body name="rm65_revo2_left_thumb_distal_link" pos="0 -0.052 0" gravcomp="1">
+                          <inertial pos="-9.32504e-07 -0.0092217 -0.00224644" quat="0.488313 0.51142 -0.51142 0.488313" mass="0.01" diaginertia="5.20656e-07 4.5344e-07 2.60457e-07"/>
+                          <joint name="rm65_revo2_left_thumb_distal_joint" pos="0 0 0" axis="-1 0 0" range="0 1.03" actuatorfrclimited="false" armature="0.015" damping="0.3"/>
+                          <geom name="rm65_revo2_left_thumb_distal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_thumb_distal_link_visual_0_left_thumb_distal_link"/>
+                          <geom name="rm65_revo2_left_thumb_distal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_thumb_distal_link_collision_0_left_thumb_distal_link"/>
+                          <body name="rm65_revo2_left_thumb_tip_link" pos="0 -0.026529 -0.0017734" quat="0.999443 0.0333688 0 0" gravcomp="1"/>
+                          <body name="rm65_revo2_left_thumb_touch_link" pos="0 -0.013836 0.0076686" quat="0.99618 0.0873286 0 0" gravcomp="1">
+                            <inertial pos="-5.51056e-07 -0.00156798 -0.00568881" quat="0.480708 0.518575 -0.518575 0.480708" mass="0.002" diaginertia="1.03149e-07 6.93376e-08 5.6572e-08"/>
+                            <geom name="rm65_revo2_left_thumb_touch_link_visual_0" class="rm65_revo2_visual" rgba="0.16 0.76 0.96 1" mesh="rm65_revo2_left_thumb_touch_link_visual_0_left_thumb_touch_link"/>
+                            <geom name="rm65_revo2_left_thumb_touch_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_thumb_touch_link_collision_0_left_thumb_touch_link"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="rm65_revo2_left_index_proximal_link" pos="-0.0021349 -0.029578 0.080876" quat="0.992147 0.0522807 0.0783652 0.0822789" gravcomp="1">
+                      <inertial pos="-0.00210958 -1.00185e-06 0.0174339" quat="0.999852 0 0.0172216 0" mass="0.009" diaginertia="8.07891e-07 7.65178e-07 2.70672e-07"/>
+                      <joint name="rm65_revo2_left_index_proximal_joint" pos="0 0 0" axis="0 1 0" range="0 1.41" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                      <geom name="rm65_revo2_left_index_proximal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_index_proximal_link_visual_0_left_index_proximal_link"/>
+                      <geom name="rm65_revo2_left_index_proximal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_index_proximal_link_collision_0_left_index_proximal_link"/>
+                      <body name="rm65_revo2_left_index_distal_link" pos="0 0 0.032" gravcomp="1">
+                        <inertial pos="0.00349739 -8.6913e-08 0.0140244" quat="0.985355 0 0.170513 0" mass="0.009" diaginertia="1.06166e-06 1.0538e-06 1.37756e-07"/>
+                        <joint name="rm65_revo2_left_index_distal_joint" pos="0 0 0" axis="0 1 0" range="0 1.63" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                        <geom name="rm65_revo2_left_index_distal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_index_distal_link_visual_0_left_index_distal_link"/>
+                        <geom name="rm65_revo2_left_index_distal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_index_distal_link_collision_0_left_index_distal_link"/>
+                        <body name="rm65_revo2_left_index_tip_link" pos="0.011097 0 0.035739" quat="0.970472 0 0.241212 0" gravcomp="1"/>
+                        <body name="rm65_revo2_left_index_touch_link" pos="0.014497 0 0.023303" quat="0.971859 0 0.235565 0" gravcomp="1">
+                          <inertial pos="-0.00307564 -3.90469e-08 0.0026249" quat="0.983481 0 -0.181011 0" mass="0.002" diaginertia="3.98038e-08 2.97968e-08 1.39364e-08"/>
+                          <geom name="rm65_revo2_left_index_touch_link_visual_0" class="rm65_revo2_visual" rgba="0.16 0.76 0.96 1" mesh="rm65_revo2_left_index_touch_link_visual_0_left_index_touch_link"/>
+                          <geom name="rm65_revo2_left_index_touch_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_index_touch_link_collision_0_left_index_touch_link"/>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="rm65_revo2_left_middle_proximal_link" pos="-0.0045935 -0.010061 0.084993" quat="0.996681 0.0175235 0.0746069 0.0274369" gravcomp="1">
+                      <inertial pos="-0.00214633 -1.46252e-06 0.0200863" quat="0.999852 0 0.0171814 0" mass="0.009" diaginertia="9.9569e-07 9.63053e-07 2.74267e-07"/>
+                      <joint name="rm65_revo2_left_middle_proximal_joint" pos="0 0 0" axis="0 1 0" range="0 1.41" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                      <geom name="rm65_revo2_left_middle_proximal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_middle_proximal_link_visual_0_left_middle_proximal_link"/>
+                      <geom name="rm65_revo2_left_middle_proximal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_middle_proximal_link_collision_0_left_middle_proximal_link"/>
+                      <body name="rm65_revo2_left_middle_distal_link" pos="0 0 0.037" quat="0.997999 0 0.0632278 0" gravcomp="1">
+                        <inertial pos="0.00209085 -4.57369e-07 0.0167165" quat="0.994342 0 0.106222 0" mass="0.009" diaginertia="1.30881e-06 1.30283e-06 1.45734e-07"/>
+                        <joint name="rm65_revo2_left_middle_distal_joint" pos="0 0 0" axis="0 1 0" range="0 1.63" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                        <geom name="rm65_revo2_left_middle_distal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_middle_distal_link_visual_0_left_middle_distal_link"/>
+                        <geom name="rm65_revo2_left_middle_distal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_middle_distal_link_collision_0_left_middle_distal_link"/>
+                        <body name="rm65_revo2_left_middle_tip_link" pos="0.0073534 0 0.041703" quat="0.984807 0 0.17365 0" gravcomp="1"/>
+                        <body name="rm65_revo2_left_middle_touch_link" pos="0.012493 0 0.028393" quat="0.984807 0 0.17365 0" gravcomp="1">
+                          <inertial pos="-0.00322649 -1.64648e-08 0.00301992" quat="0.985301 0 -0.170829 0" mass="0.002" diaginertia="4.73487e-08 3.61553e-08 1.56066e-08"/>
+                          <geom name="rm65_revo2_left_middle_touch_link_visual_0" class="rm65_revo2_visual" rgba="0.16 0.76 0.96 1" mesh="rm65_revo2_left_middle_touch_link_visual_0_left_middle_touch_link"/>
+                          <geom name="rm65_revo2_left_middle_touch_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_middle_touch_link_collision_0_left_middle_touch_link"/>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="rm65_revo2_left_ring_proximal_link" pos="-0.0046877 0.010026 0.083982" quat="0.996722 -0.0175386 0.0740633 -0.0274276" gravcomp="1">
+                      <inertial pos="-0.00224116 -8.49238e-07 0.0189746" quat="0.999866 0 0.0163847 0" mass="0.009" diaginertia="9.22662e-07 8.79785e-07 2.69111e-07"/>
+                      <joint name="rm65_revo2_left_ring_proximal_joint" pos="0 0 0" axis="0 1 0" range="0 1.41" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                      <geom name="rm65_revo2_left_ring_proximal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_ring_proximal_link_visual_0_left_ring_proximal_link"/>
+                      <geom name="rm65_revo2_left_ring_proximal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_ring_proximal_link_collision_0_left_ring_proximal_link"/>
+                      <body name="rm65_revo2_left_ring_distal_link" pos="0 0 0.035" quat="0.997999 0 0.0632278 0" gravcomp="1">
+                        <inertial pos="0.00196915 -3.47121e-07 0.0162291" quat="0.99419 0 0.107641 0" mass="0.009" diaginertia="1.25416e-06 1.24611e-06 1.41655e-07"/>
+                        <joint name="rm65_revo2_left_ring_distal_joint" pos="0 0 0" axis="0 1 0" range="0 1.63" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                        <geom name="rm65_revo2_left_ring_distal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_ring_distal_link_visual_0_left_ring_distal_link"/>
+                        <geom name="rm65_revo2_left_ring_distal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_ring_distal_link_collision_0_left_ring_distal_link"/>
+                        <body name="rm65_revo2_left_ring_tip_link" pos="0.0071824 0 0.040734" quat="0.984807 0 0.17365 0" gravcomp="1"/>
+                        <body name="rm65_revo2_left_ring_touch_link" pos="0.012028 0 0.027796" quat="0.984807 0 0.17365 0" gravcomp="1">
+                          <inertial pos="-0.00305369 -2.24214e-08 0.00307742" quat="0.985384 0 -0.170351 0" mass="0.002" diaginertia="4.41102e-08 3.32849e-08 1.46722e-08"/>
+                          <geom name="rm65_revo2_left_ring_touch_link_visual_0" class="rm65_revo2_visual" rgba="0.16 0.76 0.96 1" mesh="rm65_revo2_left_ring_touch_link_visual_0_left_ring_touch_link"/>
+                          <geom name="rm65_revo2_left_ring_touch_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_ring_touch_link_collision_0_left_ring_touch_link"/>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="rm65_revo2_left_pinky_proximal_link" pos="-0.0023733 0.029356 0.078694" quat="0.992245 -0.052387 0.0771065 -0.0822136" gravcomp="1">
+                      <inertial pos="-0.00197515 6.4981e-08 0.0158243" quat="0.999877 0 0.0156562 0" mass="0.009" diaginertia="7.08229e-07 6.61169e-07 2.69721e-07"/>
+                      <joint name="rm65_revo2_left_pinky_proximal_joint" pos="0 0 0" axis="0 1 0" range="0 1.41" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                      <geom name="rm65_revo2_left_pinky_proximal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_pinky_proximal_link_visual_0_left_pinky_proximal_link"/>
+                      <geom name="rm65_revo2_left_pinky_proximal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_pinky_proximal_link_collision_0_left_pinky_proximal_link"/>
+                      <body name="rm65_revo2_left_pinky_distal_link" pos="0 0 0.029" gravcomp="1">
+                        <inertial pos="0.00325667 6.03499e-08 0.0128484" quat="0.984864 0 0.173331 0" mass="0.009" diaginertia="9.3735e-07 9.2771e-07 1.36367e-07"/>
+                        <joint name="rm65_revo2_left_pinky_distal_joint" pos="0 0 0" axis="0 1 0" range="0 1.63" actuatorfrclimited="false" armature="0.012" damping="0.25"/>
+                        <geom name="rm65_revo2_left_pinky_distal_link_visual_0" class="rm65_revo2_visual" rgba="0.17 0.19 0.24 1" mesh="rm65_revo2_left_pinky_distal_link_visual_0_left_pinky_distal_link"/>
+                        <geom name="rm65_revo2_left_pinky_distal_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_pinky_distal_link_collision_0_left_pinky_distal_link"/>
+                        <body name="rm65_revo2_left_pinky_tip_link" pos="0.010221 0 0.032918" quat="0.971859 0 0.235565 0" gravcomp="1"/>
+                        <body name="rm65_revo2_left_pinky_touch_link" pos="0.01401 0 0.021124" quat="0.971859 0 0.235565 0" gravcomp="1">
+                          <inertial pos="-0.00289601 1.35021e-08 0.00165313" quat="0.986113 0 -0.166074 0" mass="0.002" diaginertia="3.96259e-08 2.85901e-08 1.48851e-08"/>
+                          <geom name="rm65_revo2_left_pinky_touch_link_visual_0" class="rm65_revo2_visual" rgba="0.16 0.76 0.96 1" mesh="rm65_revo2_left_pinky_touch_link_visual_0_left_pinky_touch_link"/>
+                          <geom name="rm65_revo2_left_pinky_touch_link_collision_0" class="rm65_revo2_collision" contype="2" friction="1.5 0.02 0.005" solref="0.01" solimp="0.9 0.95 0.002" mesh="rm65_revo2_left_pinky_touch_link_collision_0_left_pinky_touch_link"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="rm65_act_joint_1" joint="rm65_joint_1" ctrllimited="true" ctrlrange="-3.106 3.106" forcelimited="true" forcerange="-60 60" biastype="affine" gainprm="350" biasprm="0 -350 -32"/>
+    <general name="rm65_act_joint_2" joint="rm65_joint_2" ctrllimited="true" ctrlrange="-2.2689 2.2689" forcelimited="true" forcerange="-60 60" biastype="affine" gainprm="400" biasprm="0 -400 -36"/>
+    <general name="rm65_act_joint_3" joint="rm65_joint_3" ctrllimited="true" ctrlrange="-2.356 2.356" forcelimited="true" forcerange="-35 35" biastype="affine" gainprm="320" biasprm="0 -320 -28"/>
+    <general name="rm65_act_joint_4" joint="rm65_joint_4" ctrllimited="true" ctrlrange="-3.106 3.106" forcelimited="true" forcerange="-15 15" biastype="affine" gainprm="180" biasprm="0 -180 -16"/>
+    <general name="rm65_act_joint_5" joint="rm65_joint_5" ctrllimited="true" ctrlrange="-2.234 2.234" forcelimited="true" forcerange="-15 15" biastype="affine" gainprm="160" biasprm="0 -160 -14"/>
+    <general name="rm65_act_joint_6" joint="rm65_joint_6" ctrllimited="true" ctrlrange="-6.28 6.28" forcelimited="true" forcerange="-12 12" biastype="affine" gainprm="120" biasprm="0 -120 -10"/>
+    <general name="rm65_revo2_act_left_thumb_metacarpal_joint" joint="rm65_revo2_left_thumb_metacarpal_joint" ctrllimited="true" ctrlrange="0 1.57" forcelimited="true" forcerange="-2 2" biastype="affine" gainprm="20" biasprm="0 -20 -1"/>
+    <general name="rm65_revo2_act_left_thumb_proximal_joint" joint="rm65_revo2_left_thumb_proximal_joint" ctrllimited="true" ctrlrange="0 1.03" forcelimited="true" forcerange="-0.85 0.85" biastype="affine" gainprm="10" biasprm="0 -10 -0.5"/>
+    <general name="rm65_revo2_act_left_thumb_distal_joint" joint="rm65_revo2_left_thumb_distal_joint" ctrllimited="true" ctrlrange="0 1.03" forcelimited="true" forcerange="-0.85 0.85" biastype="affine" gainprm="10" biasprm="0 -10 -0.5"/>
+    <general name="rm65_revo2_act_left_index_proximal_joint" joint="rm65_revo2_left_index_proximal_joint" ctrllimited="true" ctrlrange="0 1.41" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_index_distal_joint" joint="rm65_revo2_left_index_distal_joint" ctrllimited="true" ctrlrange="0 1.63" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_middle_proximal_joint" joint="rm65_revo2_left_middle_proximal_joint" ctrllimited="true" ctrlrange="0 1.41" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_middle_distal_joint" joint="rm65_revo2_left_middle_distal_joint" ctrllimited="true" ctrlrange="0 1.63" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_ring_proximal_joint" joint="rm65_revo2_left_ring_proximal_joint" ctrllimited="true" ctrlrange="0 1.41" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_ring_distal_joint" joint="rm65_revo2_left_ring_distal_joint" ctrllimited="true" ctrlrange="0 1.63" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_pinky_proximal_joint" joint="rm65_revo2_left_pinky_proximal_joint" ctrllimited="true" ctrlrange="0 1.41" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+    <general name="rm65_revo2_act_left_pinky_distal_joint" joint="rm65_revo2_left_pinky_distal_joint" ctrllimited="true" ctrlrange="0 1.63" forcelimited="true" forcerange="-0.55 0.55" biastype="affine" gainprm="8.5" biasprm="0 -8.5 -0.45"/>
+  </actuator>
+</mujoco>

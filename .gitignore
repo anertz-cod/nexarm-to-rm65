@@ -16,3 +16,6 @@ digital_twin/assets/
 # 模仿学习本地数据集与训练权重（体积较大，按 PARTNER_TRAINING_HANDOVER.md 本地生成/训练）
 digital_twin/sim_il/datasets/
 digital_twin/sim_il/outputs/
+digital_twin/bottle_grasp/datasets/
+digital_twin/bottle_grasp/outputs/
+.mplconfig/

@@ -21,6 +21,7 @@ import argparse
 import math
 import os
 import re
+import struct
 import time
 import xml.etree.ElementTree as ET
 
@@ -257,11 +258,18 @@ def _configure_revo2_spec(side: str) -> mujoco.MjSpec:
             m.file = abs_mesh.replace("\\", "/")
 
     for g in spec.geoms:
-        g.contype = 0
-        g.conaffinity = 0
         if "collision" in (g.name or ""):
             g.group = 3
+            # 仅开启 Revo 2 手指/掌部碰撞网格（通道 2）与水瓶/瓶盖（通道 1）的物理接触，
+            # 互不自碰撞，杜绝穿模且保持 100% 稳定零抖动
+            g.contype = 2
+            g.conaffinity = 1
+            g.friction = [1.4, 0.015, 0.005]
+            g.solref = [0.012, 1.0]
+            g.solimp = [0.9, 0.95, 0.002, 0.5, 2.0]
         else:
+            g.contype = 0
+            g.conaffinity = 0
             g.group = 2
             if "touch" in (g.name or ""):
                 g.rgba = [0.16, 0.72, 0.96, 1.0] if side == "left" else [0.96, 0.52, 0.18, 1.0]
@@ -278,9 +286,12 @@ def _configure_revo2_spec(side: str) -> mujoco.MjSpec:
         act.dyntype = mujoco.mjtDyn.mjDYN_NONE
         act.gaintype = mujoco.mjtGain.mjGAIN_FIXED
         act.biastype = mujoco.mjtBias.mjBIAS_AFFINE
-        act.gainprm[0] = 3.0
-        act.biasprm[1] = -3.0
-        act.biasprm[2] = -0.4
+        act.gainprm[0] = 6.0
+        act.biasprm[1] = -6.0
+        act.biasprm[2] = -0.5
+        # 柔顺力矩限幅（模拟 AgenticTactileVLA 电流限幅 PD，紧握 31.2mm 瓶盖不打滑且零穿模）
+        act.forcelimited = True
+        act.forcerange = [-1.8, 1.8]
         if j.limited:
             act.ctrllimited = True
             act.ctrlrange = [float(j.range[0]), float(j.range[1])]
@@ -289,8 +300,9 @@ def _configure_revo2_spec(side: str) -> mujoco.MjSpec:
     if base_body is not None:
         site = base_body.add_site()
         site.name = "grasp_site"
-        site.pos = [0.035, 0.0, 0.11]
-        site.size = [0.0085, 0.0085, 0.0085]
+        # 按实测五指自然舒展等高包夹瓶盖中腰中心标定 (+68mm, ±4mm, +88mm)
+        site.pos = [0.068, -0.004 if side == "left" else 0.004, 0.088]
+        site.size = [0.007, 0.007, 0.007]
         site.rgba = [0.20, 0.92, 0.62, 0.95] if side == "left" else [1.0, 0.55, 0.15, 0.95]
 
     return spec
@@ -376,6 +388,107 @@ def _add_astra_pro_camera(world: mujoco.MjSpec, name_prefix: str, cam_name: str,
     foot.group = 1
     foot.contype = 0
     foot.conaffinity = 0
+
+
+def _write_binary_stl(path: str, tris: np.ndarray) -> None:
+    """将 (N, 3, 3) 三角面数组写入标准二进制 STL 文件。"""
+    tris = np.asarray(tris, dtype=np.float32)
+    v0, v1, v2 = tris[:, 0], tris[:, 1], tris[:, 2]
+    normals = np.cross(v1 - v0, v2 - v0)
+    norms = np.linalg.norm(normals, axis=1, keepdims=True)
+    normals = np.divide(normals, np.maximum(norms, 1e-12))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(b"FRESHIPPO 550mL Bottle Procedural CAD Mesh".ljust(80, b" "))
+        f.write(struct.pack("<I", len(tris)))
+        for i in range(len(tris)):
+            f.write(
+                struct.pack(
+                    "<12fH",
+                    float(normals[i, 0]), float(normals[i, 1]), float(normals[i, 2]),
+                    float(v0[i, 0]), float(v0[i, 1]), float(v0[i, 2]),
+                    float(v1[i, 0]), float(v1[i, 1]), float(v1[i, 2]),
+                    float(v2[i, 0]), float(v2[i, 1]), float(v2[i, 2]),
+                    0,
+                )
+            )
+
+
+def _build_revolved_stl(path: str, profile_rz_flute, n_theta: int = 72) -> str:
+    """
+    由 (z, r_base, flute_amp, n_flutes) 截面轮廓生成平滑闭合旋转体 3D STL 网格。
+    支持真实矿泉水瓶纵向竖纹（flutes）与瓶盖防滑滚花竖棱。
+    """
+    thetas = np.linspace(0.0, 2.0 * math.pi, n_theta, endpoint=False)
+    rings = []
+    for z, r, amp, nf in profile_rz_flute:
+        rad = r + (amp * np.cos(nf * thetas) if (amp > 0 and nf > 0) else 0.0)
+        xs = rad * np.cos(thetas)
+        ys = rad * np.sin(thetas)
+        zs = np.full_like(thetas, z)
+        rings.append(np.stack([xs, ys, zs], axis=1))
+
+    tris = []
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        for j in range(n_theta):
+            jn = (j + 1) % n_theta
+            tris.append([r0[j], r0[jn], r1[jn]])
+            tris.append([r0[j], r1[jn], r1[j]])
+
+    # 底盖与顶盖封口
+    z_bot = profile_rz_flute[0][0]
+    z_top = profile_rz_flute[-1][0]
+    c_bot = np.array([0.0, 0.0, z_bot])
+    c_top = np.array([0.0, 0.0, z_top])
+    for j in range(n_theta):
+        jn = (j + 1) % n_theta
+        tris.append([c_bot, rings[0][jn], rings[0][j]])
+        tris.append([c_top, rings[-1][j], rings[-1][jn]])
+
+    _write_binary_stl(path, np.asarray(tris, dtype=np.float32))
+    return path
+
+
+def _generate_freshippo_bottle_stls() -> tuple:
+    """
+    按实拍「盒马 FRESHIPPO 550 mL 深层天然水」尺寸比例生成高精细 3D 网格：
+      - 瓶身总高 ~204 mm，直径 63 mm，上下带 32 道竖向加强筋，中上光滑腰标区，圆弧拱形瓶肩；
+      - 瓶盖直径 31.2 mm（半径 15.6 mm），高 19.5 mm，带 36 道真实防滑竖棱与顶面圆角。
+    """
+    body_stl = os.path.join(GEN_DIR, "freshippo_bottle_body.stl")
+    cap_stl = os.path.join(GEN_DIR, "freshippo_bottle_cap.stl")
+
+    # 瓶身轮廓 (z_m, r_m, flute_amp_m, n_flutes)
+    body_profile = [
+        (0.000, 0.0240, 0.0000, 0),
+        (0.004, 0.0285, 0.0004, 32),
+        (0.012, 0.0312, 0.0007, 32),
+        (0.025, 0.0315, 0.0008, 32),
+        (0.088, 0.0315, 0.0008, 32),
+        (0.095, 0.0308, 0.0002, 32),  # 腰标下沿微收腰
+        (0.098, 0.0308, 0.0000, 0),
+        (0.143, 0.0308, 0.0000, 0),   # 腰标上沿
+        (0.147, 0.0314, 0.0006, 32),
+        (0.156, 0.0312, 0.0007, 32),
+        (0.166, 0.0298, 0.0007, 32),  # 拱形圆弧瓶肩
+        (0.175, 0.0272, 0.0006, 32),
+        (0.184, 0.0232, 0.0005, 32),
+        (0.192, 0.0185, 0.0003, 32),
+        (0.198, 0.0152, 0.0000, 0),   # 瓶颈
+        (0.205, 0.0148, 0.0000, 0),
+    ]
+    # 瓶盖轮廓（以瓶盖自身中心 z=0 为原点，总高 20 mm，外径 31.2 mm）
+    cap_profile = [
+        (-0.0100, 0.0160, 0.0002, 36),  # 防盗底裙
+        (-0.0075, 0.0155, 0.0004, 36),
+        (0.0065,  0.0155, 0.0004, 36),  # 防滑滚花主体
+        (0.0085,  0.0148, 0.0002, 36),  # 顶部圆角
+        (0.0098,  0.0132, 0.0000, 0),
+    ]
+    _build_revolved_stl(body_stl, body_profile, n_theta=72)
+    _build_revolved_stl(cap_stl, cap_profile, n_theta=72)
+    return body_stl, cap_stl
 
 
 def _add_unitree_l2(world: mujoco.MjSpec):
@@ -545,67 +658,133 @@ def build_dual_rm65_scene(output_xml: str = SCENE_XML_PATH) -> str:
         strip.contype = 0
         strip.conaffinity = 0
 
-    # 桌面固定水瓶（group=0，保留完整射线命中属性，含不透明腰部标签 + 亮红瓶盖）
+    # 按实拍「盒马 FRESHIPPO 550 mL 深层天然水」生成的 3D 网格 + 真实碰撞体 + 可旋转活瓶盖
+    bottle_body_stl, bottle_cap_stl = _generate_freshippo_bottle_stls()
+    m_bbody = world.add_mesh()
+    m_bbody.name = "freshippo_bottle_body_mesh"
+    m_bbody.file = bottle_body_stl.replace("\\", "/")
+
+    m_bcap = world.add_mesh()
+    m_bcap.name = "freshippo_bottle_cap_mesh"
+    m_bcap.file = bottle_cap_stl.replace("\\", "/")
+
     bottle = world.worldbody.add_body()
     bottle.name = "water_bottle"
     bottle.pos = list(BOTTLE_POS)
 
-    b_body = bottle.add_geom()
-    b_body.name = "bottle_body"
-    b_body.type = mujoco.mjtGeom.mjGEOM_CYLINDER
-    b_body.pos = [0.0, 0.0, 0.095]
-    b_body.size = [0.032, 0.095, 0.0]
-    b_body.rgba = [0.42, 0.78, 0.96, 0.76]
-    b_body.group = 0
-    b_body.contype = 0
-    b_body.conaffinity = 0
+    def _add_bottle_cyl(parent, name, z_center, radius, half_h, rgba, collide=False, group=0):
+        g = parent.add_geom()
+        g.name = name
+        g.type = mujoco.mjtGeom.mjGEOM_CYLINDER
+        g.pos = [0.0, 0.0, z_center]
+        g.size = [radius, half_h, 0.0]
+        g.rgba = list(rgba)
+        g.group = group
+        if collide:
+            g.contype = 1
+            g.conaffinity = 2
+            g.friction = [1.5, 0.02, 0.008]
+            g.solref = [0.012, 1.0]
+            g.solimp = [0.9, 0.95, 0.002, 0.5, 2.0]
+        else:
+            g.contype = 0
+            g.conaffinity = 0
+        return g
 
-    # 不透明腰部标签（白底 + 蓝带，增强视觉/RGB-D 与 LiDAR 回波识别）
-    b_label = bottle.add_geom()
-    b_label.name = "bottle_label"
-    b_label.type = mujoco.mjtGeom.mjGEOM_CYLINDER
-    b_label.pos = [0.0, 0.0, 0.102]
-    b_label.size = [0.0328, 0.034, 0.0]
-    b_label.rgba = [0.96, 0.97, 0.99, 1.0]
-    b_label.group = 0
-    b_label.contype = 0
-    b_label.conaffinity = 0
+    # 1. 盒马 550 mL 竖纹透明 PET 瓶身外观网格 + 内部水柱
+    b_vis = bottle.add_geom()
+    b_vis.name = "bottle_body"
+    b_vis.type = mujoco.mjtGeom.mjGEOM_MESH
+    b_vis.meshname = "freshippo_bottle_body_mesh"
+    b_vis.rgba = [0.84, 0.94, 0.90, 0.52]  # 通透微青透明 PET 质感
+    b_vis.group = 0
+    b_vis.contype = 0
+    b_vis.conaffinity = 0
 
-    b_band = bottle.add_geom()
-    b_band.name = "bottle_label_band"
-    b_band.type = mujoco.mjtGeom.mjGEOM_CYLINDER
-    b_band.pos = [0.0, 0.0, 0.102]
-    b_band.size = [0.0332, 0.011, 0.0]
-    b_band.rgba = [0.10, 0.46, 0.88, 1.0]
-    b_band.group = 0
-    b_band.contype = 0
-    b_band.conaffinity = 0
+    # 内部透明浅青水体（高约 15 cm）
+    _add_bottle_cyl(bottle, "bottle_water_fill", 0.078, 0.0285, 0.068, [0.70, 0.88, 0.86, 0.35], collide=False)
 
-    b_neck = bottle.add_geom()
-    b_neck.name = "bottle_neck"
-    b_neck.type = mujoco.mjtGeom.mjGEOM_CYLINDER
-    b_neck.pos = [0.0, 0.0, 0.202]
-    b_neck.size = [0.016, 0.0125, 0.0]
-    b_neck.rgba = [0.55, 0.86, 0.98, 0.88]
-    b_neck.group = 0
-    b_neck.contype = 0
-    b_neck.conaffinity = 0
+    # 盒马 FRESHIPPO 淡薄荷绿不透明环绕腰标（z = 98~143 mm，兼顾视觉与 L2 漫反射！）
+    _add_bottle_cyl(bottle, "bottle_label", 0.1205, 0.0314, 0.0225, [0.76, 0.90, 0.78, 1.0], collide=False)
+    _add_bottle_cyl(bottle, "bottle_label_ring", 0.1205, 0.0317, 0.0045, [0.56, 0.78, 0.65, 1.0], collide=False)
 
-    b_cap = bottle.add_geom()
-    b_cap.name = "bottle_cap"
-    b_cap.type = mujoco.mjtGeom.mjGEOM_CYLINDER
-    b_cap.pos = [0.0, 0.0, 0.225]
-    b_cap.size = [0.0185, 0.011, 0.0]
-    b_cap.rgba = [0.96, 0.18, 0.18, 1.0]
-    b_cap.group = 0
-    b_cap.contype = 0
-    b_cap.conaffinity = 0
+    # 薄荷绿防盗颈圈
+    _add_bottle_cyl(bottle, "bottle_collar", 0.203, 0.0162, 0.0022, [0.42, 0.84, 0.68, 1.0], collide=False)
 
-    cap_site = bottle.add_site()
+    # 瓶身与瓶肩隐藏平滑碰撞体（group=3，与 Revo 2 手指碰撞通道 2 交互，零穿模）
+    _add_bottle_cyl(bottle, "bottle_col_body", 0.080, 0.0315, 0.078, [0.5, 0.8, 0.7, 0.3], collide=True, group=3)
+    _add_bottle_cyl(bottle, "bottle_col_shoulder1", 0.168, 0.0285, 0.011, [0.5, 0.8, 0.7, 0.3], collide=True, group=3)
+    _add_bottle_cyl(bottle, "bottle_col_shoulder2", 0.186, 0.0215, 0.009, [0.5, 0.8, 0.7, 0.3], collide=True, group=3)
+    _add_bottle_cyl(bottle, "bottle_col_neck", 0.200, 0.0150, 0.007, [0.5, 0.8, 0.7, 0.3], collide=True, group=3)
+
+    # 2. 独立可旋转且随螺纹抬升的「薄荷绿活瓶盖」（直径 31.2 mm，高 20 mm，顶面 z=0.226 m）
+    cap_body = bottle.add_body()
+    cap_body.name = "bottle_cap_body"
+    cap_body.pos = [0.0, 0.0, 0.216]
+
+    j_spin = cap_body.add_joint()
+    j_spin.name = "bottle_cap_spin"
+    j_spin.type = mujoco.mjtJoint.mjJNT_HINGE
+    j_spin.axis = [0.0, 0.0, 1.0]
+    j_spin.limited = True
+    j_spin.range = [0.0, 25.1327]  # 初始为拧紧状态（0°），仅允许逆时针拧开（0~4 圈）
+    j_spin.damping = 0.0025
+    j_spin.armature = 0.0003
+    j_spin.frictionloss = 0.0018  # 适配 31.2mm 瓶盖力臂的真实轻螺纹阻尼：夹紧可顺畅旋拧，松手脱离不倒转回弹！
+
+    j_lift = cap_body.add_joint()
+    j_lift.name = "bottle_cap_lift"
+    j_lift.type = mujoco.mjtJoint.mjJNT_SLIDE
+    j_lift.axis = [0.0, 0.0, 1.0]
+    j_lift.limited = True
+    j_lift.range = [0.0, 0.015]
+    j_lift.damping = 0.05
+    j_lift.armature = 0.0005
+
+    # 瓶盖滚花 3D 外观网格（薄荷青绿，与实拍盒马瓶盖一致！）
+    c_vis = cap_body.add_geom()
+    c_vis.name = "bottle_cap"
+    c_vis.type = mujoco.mjtGeom.mjGEOM_MESH
+    c_vis.meshname = "freshippo_bottle_cap_mesh"
+    c_vis.rgba = [0.40, 0.84, 0.67, 1.0]
+    c_vis.group = 0
+    c_vis.contype = 0
+    c_vis.conaffinity = 0
+    c_vis.mass = 0.015
+
+    # 瓶盖实体碰撞圆柱（group=3，与 Revo 2 手指碰撞通道 2 交互，高摩擦不打滑）
+    _add_bottle_cyl(cap_body, "bottle_cap_col", 0.0, 0.0158, 0.0098, [0.4, 0.84, 0.67, 0.3], collide=True, group=3)
+
+    # 瓶盖侧面醒目白色竖条（便于肉眼和侧视相机看清瓶盖真实旋转圈数）
+    mark = cap_body.add_geom()
+    mark.name = "bottle_cap_spin_marker"
+    mark.type = mujoco.mjtGeom.mjGEOM_BOX
+    mark.pos = [0.0158, 0.0, 0.0]
+    mark.size = [0.0010, 0.0016, 0.0085]
+    mark.rgba = [0.98, 0.98, 0.98, 1.0]
+    mark.group = 0
+    mark.contype = 0
+    mark.conaffinity = 0
+
+    cap_site = cap_body.add_site()
     cap_site.name = "bottle_cap_site"
-    cap_site.pos = [0.0, 0.0, 0.236]
-    cap_site.size = [0.008, 0.008, 0.008]
+    cap_site.pos = [0.0, 0.0, 0.010]
+    cap_site.size = [0.005, 0.005, 0.005]
     cap_site.rgba = [1.0, 0.86, 0.12, 0.95]
+
+    # 螺纹耦合约束：瓶盖每逆时针转 2π rad（1 圈），严格按螺纹沿 +Z 旋升 4.0 mm（不旋转无法硬拔！）
+    eq_thread = world.add_equality()
+    eq_thread.name = "bottle_cap_thread"
+    eq_thread.type = mujoco.mjtEq.mjEQ_JOINT
+    eq_thread.name1 = "bottle_cap_lift"
+    eq_thread.name2 = "bottle_cap_spin"
+    eq_thread.solref = [0.004, 1.0]
+    eq_thread.solimp = [0.96, 0.995, 0.0005, 0.5, 2.0]
+    eq_thread.data[0] = 0.0
+    eq_thread.data[1] = 0.004 / (2.0 * math.pi)
+    eq_thread.data[2] = 0.0
+    eq_thread.data[3] = 0.0
+    eq_thread.data[4] = 0.0
 
     # 全局总览相机（拉远以一眼看全 1.20 m 间距与竖直双臂全高）
     cam_over = world.worldbody.add_camera()
@@ -703,7 +882,7 @@ def _classify_hit(gname: str, bname: str) -> str:
     """结合 geom 名与所属 body 名归类射线命中对象（兼容 URDF 无名视觉 geom）。"""
     g = gname or ""
     b = bname or ""
-    if g.startswith("bottle_") or b == "water_bottle":
+    if g.startswith("bottle_") or b in ("water_bottle", "bottle_cap_body"):
         return "bottle"
     if g.startswith("rm65_a_revo2_") or b.startswith("rm65_a_revo2_"):
         return "rm65_a_hand"

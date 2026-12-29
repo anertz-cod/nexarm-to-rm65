@@ -113,10 +113,13 @@ def evaluate(
             z_errs.append(gate_info["z_above_cap_mm"])
             if passed:
                 gate_pass_cnt += 1
-                status = "PASS -> 触发3轮J6棘轮拧盖"
-                env.run_ratchet_unscrew_primitive(
-                    rounds=3, viewer=viewer, sleep_s=(0.025 if viewer is not None else 0.0)
+                spin_deg, lift_mm = env.run_ratchet_unscrew_primitive(
+                    rounds=3,
+                    viewer=viewer,
+                    sleep_s=(0.055 if viewer is not None else 0.0),
+                    contact_pause_s=1.0,
                 )
+                status = f"PASS -> 3轮拧盖 (瓶盖实转 {spin_deg:+.1f}°, 旋升 {lift_mm:+.2f}mm)"
             else:
                 status = "MISS (L2门控拦截，防半空误触发)"
 
@@ -151,15 +154,51 @@ def evaluate(
         print("=" * 76)
 
 
+def run_expert_preview(num_episodes: int = 3, seed: int = 7):
+    """直接用官方 IK 专家轨迹在 MuJoCo 3D 窗口展示新水瓶模型 + 零穿模指尖碰撞 + 3 轮物理拧盖。"""
+    env = RM65BCapSimEnv(img_height=240, img_width=320, fps=15, seed=seed)
+    try:
+        with mujoco.viewer.launch_passive(env.model, env.data) as viewer:
+            viewer.cam.lookat[:] = [0.35, 0.00, 0.23]
+            viewer.cam.distance = 0.45
+            viewer.cam.azimuth = 138.0
+            viewer.cam.elevation = -18.0
+            for ep in range(num_episodes):
+                if not viewer.is_running():
+                    break
+                env.reset()
+                viewer.sync()
+                wps = env.compute_expert_waypoints(env.bottle_xy, n_approach=38, n_descend=26, n_hold=6)
+                for w in wps:
+                    if not viewer.is_running():
+                        break
+                    env.step_action_deg(w, viewer=viewer)
+                    time.sleep(0.055)
+                spin_deg, lift_mm = env.run_ratchet_unscrew_primitive(
+                    rounds=3, viewer=viewer, sleep_s=0.055, contact_pause_s=1.0
+                )
+                print(
+                    f"  [物理碰撞演示 {ep+1}/{num_episodes}] 水瓶=({env.bottle_xy[0]:.3f},{env.bottle_xy[1]:+.3f}) "
+                    f"| 瓶盖真实物理旋拧={spin_deg:+.1f}°, 螺纹抬升={lift_mm:+.2f}mm"
+                )
+                time.sleep(1.2)
+    finally:
+        env.close()
+
+
 def main():
     ap = argparse.ArgumentParser(description="评测训练好的 RM65-B ACT_AlignCap 策略")
     ap.add_argument("--model-dir", default=DEFAULT_MODEL_DIR, help="pretrained_model 路径")
     ap.add_argument("--episodes", type=int, default=10, help="评测轮数（未见随机水瓶位姿）")
     ap.add_argument("--max-steps", type=int, default=55, help="每轮 ACT 最大步数")
     ap.add_argument("--view", action="store_true", help="打开 MuJoCo 3D 窗口可视化观看")
+    ap.add_argument("--demo-expert", action="store_true", help="近景演示新版盒马水瓶 + 零穿模手指碰撞拧盖（不依赖旧权重）")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
+    if args.demo_expert:
+        run_expert_preview(num_episodes=min(args.episodes, 5), seed=args.seed)
+        return
     evaluate(
         model_dir=args.model_dir,
         num_episodes=args.episodes,
